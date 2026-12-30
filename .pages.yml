@@ -1,0 +1,293 @@
+media:
+  input: images
+  output: /images
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Сайт Satin Rose Delight
+    type: file
+    path: content/site.json
+    fields:
+      - name: seo
+        label: Поиск и ссылки (SEO)
+        type: object
+        fields:
+          - name: title
+            label: Заголовок вкладки и поиска
+            type: string
+          - name: description
+            label: Описание для поиска
+            type: text
+
+      - name: settings
+        label: Название, имя, город, контакты
+        type: object
+        fields:
+          - name: brand
+            label: Название бренда
+            type: string
+            required: true
+          - name: master_name
+            label: Имя мастера
+            type: string
+          - name: city
+            label: Город
+            type: string
+          - name: phone_display
+            label: Телефон на сайте
+            type: string
+          - name: phone_raw
+            label: Телефон для звонка (цифры с +)
+            type: string
+          - name: whatsapp
+            label: "WhatsApp: цифры без + и пробелов"
+            type: string
+          - name: telegram
+            label: "Telegram: ник без @"
+            type: string
+          - name: vk
+            label: "ВКонтакте: ссылка (пусто — кнопка скрыта)"
+            type: string
+
+      - name: hero
+        label: Первый экран
+        type: object
+        fields:
+          - name: image
+            label: Главное фото
+            type: image
+          - name: lead
+            label: Текст под заголовком
+            type: text
+          - name: facts
+            label: Три факта под кнопками
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Число или коротко
+                type: string
+              - name: label
+                label: Подпись
+                type: string
+
+      - name: catalog
+        label: Каталог и прайс
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надзаголовок
+            type: string
+          - name: title_lead
+            label: Заголовок (начало)
+            type: string
+          - name: title_accent
+            label: Заголовок (цветное слово)
+            type: string
+          - name: intro
+            label: Подзаголовок
+            type: text
+          - name: finish_cards
+            label: Карточки вариантов
+            type: object
+            list: true
+            fields:
+              - name: tag
+                label: Бейдж
+                type: string
+              - name: title
+                label: Название
+                type: string
+              - name: text
+                label: Описание
+                type: text
+              - name: price
+                label: Цена или текст цены
+                type: string
+              - name: price_note
+                label: Подпись к цене (пусто — «по договорённости»)
+                type: string
+          - name: price_title
+            label: Заголовок прайса
+            type: string
+          - name: price_note
+            label: Подпись к прайсу
+            type: text
+          - name: price_rows
+            label: Строки прайса (количество роз)
+            type: object
+            list: true
+            fields:
+              - name: qty
+                label: Количество (цифра)
+                type: string
+              - name: word
+                label: "Слово: роза / розы / роз"
+                type: string
+              - name: plain
+                label: Цена без блёсток
+                type: string
+              - name: glitter
+                label: Цена с блёстками
+                type: string
+              - name: order_name
+                label: Название для сообщения в WhatsApp
+                type: string
+          - name: price_footnote
+            label: Примечание под прайсом
+            type: text
+
+      - name: gallery
+        label: Примеры работ (галерея)
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надзаголовок
+            type: string
+          - name: title_lead
+            label: Заголовок (начало)
+            type: string
+          - name: title_accent
+            label: Заголовок (цветное слово)
+            type: string
+          - name: intro
+            label: Подзаголовок
+            type: text
+          - name: cta_text
+            label: Текст перед кнопкой
+            type: text
+          - name: items
+            label: Фотографии
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Фото
+                type: image
+              - name: caption
+                label: Подпись
+                type: string
+              - name: alt
+                label: Описание фото для поиска
+                type: text
+
+      - name: about
+        label: О мастере
+        type: object
+        fields:
+          - name: image
+            label: Фото мастера
+            type: image
+          - name: image_alt
+            label: Описание фото
+            type: string
+          - name: note
+            label: Подпись на фото
+            type: string
+          - name: paragraphs
+            label: Абзацы текста
+            type: text
+            list: true
+          - name: tags
+            label: Плашки-теги
+            type: string
+            list: true
+
+      - name: how
+        label: Как заказать
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надзаголовок
+            type: string
+          - name: title_lead
+            label: Заголовок (начало)
+            type: string
+          - name: title_accent
+            label: Заголовок (цветное слово)
+            type: string
+          - name: intro
+            label: Подзаголовок
+            type: text
+          - name: steps
+            label: Шаги
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Название шага
+                type: string
+              - name: text
+                label: Текст шага
+                type: text
+          - name: note
+            label: Примечание внизу
+            type: text
+
+      - name: reviews
+        label: Отзывы
+        type: object
+        fields:
+          - name: intro
+            label: Подзаголовок
+            type: text
+          - name: items
+            label: Отзывы
+            type: object
+            list: true
+            fields:
+              - name: quote
+                label: Текст отзыва
+                type: text
+              - name: note
+                label: Примечание (необязательно)
+                type: text
+              - name: author
+                label: Имя или подпись
+                type: string
+              - name: meta
+                label: Откуда отзыв
+                type: string
+              - name: avatar
+                label: Буква на кружке
+                type: string
+
+      - name: conditions
+        label: Условия заказа (самовывоз, предоплата)
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надзаголовок
+            type: string
+          - name: title_lead
+            label: Заголовок (начало)
+            type: string
+          - name: title_accent
+            label: Заголовок (цветное слово)
+            type: string
+          - name: intro
+            label: Подзаголовок (можно писать {city} — подставится город)
+            type: text
+          - name: cards
+            label: Карточки условий
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Название
+                type: string
+              - name: text
+                label: Текст
+                type: text
+
+      - name: contacts
+        label: Контакты
+        type: object
+        fields:
+          - name: lead
+            label: Текст под заголовком
+            type: text

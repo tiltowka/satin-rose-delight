@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satin Rose Delight — розы из атласных лент ручной работы</title>
+  <meta name="description" content="Satin Rose Delight — розы из атласных лент ручной работы: букеты от 60 ₽ за розу, с блёстками и без, оформление на заказ. Донецк, самовывоз.">
+  <meta name="theme-color" content="#FBF7F2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236E2B3A'/%3E%3Cpath d='M32 14C22 22 20 36 32 50c12-14 10-28 0-36Z' fill='%23F3E1E5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============ ПЕРЕМЕННЫЕ И БАЗА ============ */
+    :root {
+      --cream: #FBF7F2;
+      --cream-deep: #F5ECE5;
+      --paper: #FFFDFB;
+      --rose: #C9748A;
+      --rose-deep: #B45C72;
+      --rose-soft: #E7C3CB;
+      --rose-light: #F3E1E5;
+      --burgundy: #6E2B3A;
+      --burgundy-deep: #58202F;
+      --sage: #7C8F72;
+      --sage-light: #E7EDE2;
+      --ink: #3A2E2A;
+      --muted: #77675F;
+      --muted-strong: #5F504A;
+      --gold: #C29962;
+      --white-warm: #FFF7F0;
+      --shadow: 0 26px 60px -30px rgba(110, 43, 58, .28);
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    [hidden] { display: none !important; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    ul, ol { list-style: none; padding: 0; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; border-radius: 6px; }
+    .contacts-card :focus-visible { outline-color: #F6D9E0; }
+
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    .container { width: min(1180px, 100% - 48px); margin-inline: auto; }
+    .section { position: relative; padding: clamp(72px, 8.5vw, 118px) 0; }
+    .section--tint {
+      background: #F6EEE7;
+      border-top: 1px solid rgba(110, 43, 58, .06);
+      border-bottom: 1px solid rgba(110, 43, 58, .06);
+    }
+
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 200;
+      padding: 10px 16px; border-radius: 10px;
+      background: var(--burgundy); color: var(--white-warm);
+      font-size: .9rem; font-weight: 600; text-decoration: none;
+      transform: translateY(-160%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--rose-deep);
+      font-size: .74rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; line-height: 1.4;
+    }
+    .eyebrow::before {
+      content: ""; width: 28px; height: 1.5px; border-radius: 2px;
+      background: currentColor; opacity: .55; flex: 0 0 auto;
+    }
+    .eyebrow--light { color: #F4D2DA; }
+
+    .section-head { max-width: 700px; margin-bottom: clamp(36px, 5vw, 54px); }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head h2 {
+      margin: 16px 0 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 4.6vw, 3.7rem);
+      line-height: 1.03;
+      letter-spacing: -.01em;
+      color: var(--burgundy);
+    }
+    .section-head h2 em, .about-copy h2 em, .contacts-card h2 em {
+      font-style: italic; font-weight: 600; color: var(--rose-deep);
+    }
+    .section-head p:not(.eyebrow) {
+      max-width: 580px;
+      color: var(--muted-strong);
+      font-size: 1.02rem;
+    }
+    .section-head.center p:not(.eyebrow) { margin-inline: auto; }
+
+    /* ============ КНОПКИ ============ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px;
+      border: 1px solid transparent; border-radius: 999px;
+      font-family: var(--font-body); font-size: .9rem; font-weight: 700;
+      line-height: 1.2; letter-spacing: .01em; text-decoration: none;
+      white-space: nowrap; cursor: pointer;
+      transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .btn-primary {
+      background: var(--burgundy); color: var(--white-warm);
+      box-shadow: 0 12px 26px -14px rgba(110, 43, 58, .7);
+    }
+    .btn-primary:hover { background: #82364A; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, .55); color: var(--burgundy);
+      border-color: rgba(110, 43, 58, .22);
+    }
+    .btn-ghost:hover { background: #FFFDFB; border-color: rgba(110, 43, 58, .42); }
+    .btn-lg { padding: 16px 28px; font-size: .96rem; }
+    .btn-light { background: var(--white-warm); color: var(--burgundy); box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .4); }
+    .btn-light:hover { background: #FFFFFF; }
+    .btn-outline-light { background: transparent; color: var(--white-warm); border-color: rgba(255, 247, 240, .42); }
+    .btn-outline-light:hover { background: rgba(255, 247, 240, .12); border-color: rgba(255, 247, 240, .75); }
+
+    /* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ ============ */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2, .65, .3, 1);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============ ШАПКА ============ */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(251, 247, 242, .86);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(110, 43, 58, .08);
+      transition: box-shadow .3s ease, background-color .3s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(251, 247, 242, .96);
+      box-shadow: 0 12px 34px -22px rgba(110, 43, 58, .4);
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 12px;
+      flex: 0 0 auto; text-decoration: none; color: var(--burgundy);
+    }
+    .logo-mark {
+      width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center;
+      border-radius: 50%; background: var(--rose-light);
+      border: 1px solid rgba(110, 43, 58, .08);
+    }
+    .logo-mark svg { width: 27px; height: 27px; }
+    .logo-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
+    .logo-text strong {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.5rem; line-height: .95; letter-spacing: .01em;
+    }
+    .logo-text small {
+      font-size: .61rem; font-weight: 600;
+      letter-spacing: .17em; text-transform: uppercase; color: var(--muted);
+    }
+    .nav { display: flex; align-items: center; gap: 2px; }
+    .nav a {
+      padding: 9px 14px; border-radius: 999px;
+      font-size: .89rem; font-weight: 600; white-space: nowrap;
+      text-decoration: none; color: var(--ink);
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .nav a:hover { background: rgba(201, 116, 138, .1); color: var(--burgundy); }
+    .nav a.is-active { background: var(--rose-light); color: var(--burgundy); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-cta { padding: 11px 20px; font-size: .84rem; }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      align-items: center; justify-content: center;
+      border: 1px solid rgba(110, 43, 58, .2); border-radius: 50%;
+      background: rgba(255, 255, 255, .5); color: var(--burgundy); cursor: pointer;
+    }
+    .burger { position: relative; display: block; width: 20px; height: 14px; }
+    .burger span {
+      position: absolute; left: 0; width: 100%; height: 1.7px;
+      border-radius: 2px; background: currentColor;
+      transition: top .25s ease, transform .25s ease;
+    }
+    .burger span:first-child { top: 1px; }
+    .burger span:last-child { top: 11px; }
+    .menu-toggle[aria-expanded="true"] .burger span:first-child { top: 6px; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .burger span:last-child { top: 6px; transform: rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; gap: 4px;
+      padding: 14px 24px 22px;
+      background: var(--cream);
+      border-bottom: 1px solid rgba(110, 43, 58, .1);
+      box-shadow: 0 24px 40px -24px rgba(110, 43, 58, .4);
+      animation: menuDrop .28s ease both;
+    }
+    @keyframes menuDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    /* ============ HERO ============ */
+    .hero { position: relative; overflow: hidden; padding: clamp(48px, 6.5vw, 88px) 0 clamp(62px, 8vw, 104px); }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hero::before {
+      width: 620px; height: 620px; right: -180px; top: -220px;
+      background: radial-gradient(closest-side, rgba(201, 116, 138, .26), transparent 72%);
+    }
+    .hero::after {
+      width: 520px; height: 520px; left: -220px; bottom: -260px;
+      background: radial-gradient(closest-side, rgba(124, 143, 114, .18), transparent 72%);
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      align-items: center; gap: clamp(32px, 5vw, 64px);
+    }
+    .hero-copy { max-width: 610px; animation: fadeUp .8s ease both; }
+    .hero-visual { position: relative; width: 100%; max-width: 440px; margin-left: auto; animation: fadeUp .95s .12s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .hero h1 {
+      margin: 18px 0 22px;
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(2rem, 4.6vw, 3.75rem);
+      line-height: 1.01; letter-spacing: -.012em; color: var(--burgundy);
+    }
+    .hero h1 em { font-style: italic; font-weight: 600; color: var(--rose-deep); }
+    .h1-line { display: block; }
+    .hero-lead { max-width: 520px; color: var(--muted-strong); font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-facts {
+      display: grid; grid-template-columns: repeat(3, auto);
+      justify-content: start; gap: clamp(16px, 3vw, 34px);
+      margin-top: 36px; padding-top: 24px;
+      max-width: 540px; border-top: 1px solid rgba(110, 43, 58, .12);
+    }
+    .hero-facts li { display: flex; flex-direction: column; gap: 4px; }
+    .hero-facts strong {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(1.3rem, 2vw, 1.55rem); line-height: 1.05; color: var(--burgundy);
+    }
+    .hero-facts span { font-size: .74rem; line-height: 1.4; color: var(--muted-strong); }
+
+    .hero-bg-rose {
+      position: absolute; z-index: 1; pointer-events: none;
+      width: min(440px, 44vw); right: -110px; top: 18px;
+      color: var(--rose); opacity: .12; transform: rotate(18deg);
+    }
+    .petal { position: absolute; z-index: 1; pointer-events: none; fill: currentColor; }
+    .petal--1 { width: 26px; left: 3%; top: 16%; color: var(--rose); opacity: .34; transform: rotate(-24deg); }
+    .petal--2 { width: 18px; left: 46%; top: 78%; color: var(--rose-soft); opacity: .8; transform: rotate(32deg); }
+    .petal--3 { width: 22px; right: 4%; bottom: 8%; color: var(--sage); opacity: .28; transform: rotate(70deg); }
+
+    .hero-frame {
+      position: relative; z-index: 1; padding: 10px;
+      border-radius: 260px 260px 38px 38px;
+      background: rgba(255, 253, 251, .8);
+      border: 1px solid rgba(110, 43, 58, .1);
+      box-shadow: var(--shadow);
+    }
+    .hero-photo { aspect-ratio: 4 / 5; border-radius: 250px 250px 28px 28px; }
+    .hero-photo .ph-rose { width: min(46%, 170px); }
+    .float-badge {
+      position: absolute; z-index: 3;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 16px; border-radius: 999px;
+      background: rgba(255, 253, 251, .95);
+      border: 1px solid rgba(110, 43, 58, .08);
+      box-shadow: 0 18px 36px -20px rgba(110, 43, 58, .45);
+      color: var(--burgundy); font-size: .8rem; font-weight: 700; line-height: 1.2;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    .float-badge svg { width: 20px; height: 20px; color: var(--rose-deep); flex: 0 0 auto; }
+    .float-badge--1 { top: 70px; left: -34px; }
+    .float-badge--2 { right: -18px; bottom: 56px; }
+
+    /* ============ ФОТО-ПЛЕЙСХОЛДЕРЫ ============ */
+    .photo {
+      position: relative; overflow: hidden;
+      background: var(--ph, linear-gradient(145deg, #F7E6EA 0%, #EDCDD4 46%, #D8A3B2 100%));
+    }
+    .photo-fallback {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      padding: 20px; text-align: center; color: var(--burgundy);
+      background-image: radial-gradient(rgba(110, 43, 58, .09) 1px, transparent 1.3px);
+      background-size: 18px 18px;
+    }
+    .ph-rose { width: min(44%, 150px); height: auto; opacity: .62; transition: transform .6s ease; }
+    .ph-label {
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 253, 251, .6);
+      border: 1px solid rgba(110, 43, 58, .12);
+      color: rgba(110, 43, 58, .78);
+      font-size: .64rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .photo-img {
+      position: absolute; inset: 0; z-index: 2;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease, opacity .25s ease;
+    }
+    .photo-img.is-missing { opacity: 0; visibility: hidden; }
+    .ph-hero { --ph: linear-gradient(145deg, #F7E6EA 0%, #EDCDD4 46%, #D8A3B2 100%); }
+    .ph-about { --ph: linear-gradient(145deg, #F4EDE6 0%, #E7D6C9 50%, #CFB3A2 100%); }
+    .ph-1 { --ph: linear-gradient(140deg, #F6E3E7 0%, #EBC9D0 55%, #DCA6B4 100%); }
+    .ph-2 { --ph: linear-gradient(140deg, #F7EDE4 0%, #EBD6C4 55%, #D9B69B 100%); }
+    .ph-3 { --ph: linear-gradient(140deg, #F3E3E6 0%, #E3C1CB 55%, #C995A5 100%); }
+    .ph-4 { --ph: linear-gradient(140deg, #F8EDE8 0%, #EFD9CF 55%, #D7B9AA 100%); }
+    .ph-5 { --ph: linear-gradient(140deg, #F3E6EA 0%, #E2C6D0 55%, #C79BA9 100%); }
+    .ph-6 { --ph: linear-gradient(140deg, #EEF1E8 0%, #D8E2D0 55%, #B6C7AB 100%); }
+    .ph-7 { --ph: linear-gradient(140deg, #F5E6EA 0%, #E7CDD5 55%, #D4A7B4 100%); }
+    .ph-8 { --ph: linear-gradient(140deg, #F1EEE9 0%, #E3DDD2 55%, #C8BFB0 100%); }
+
+    /* ============ ЛЕНТА-БЕГУЩАЯ СТРОКА ============ */
+    .ribbon {
+      overflow: hidden; padding: 14px 0;
+      background: var(--rose-light);
+      border-top: 1px solid rgba(201, 116, 138, .25);
+      border-bottom: 1px solid rgba(201, 116, 138, .25);
+    }
+    .ribbon-track { display: flex; width: max-content; animation: ribbonMove 42s linear infinite; }
+    .ribbon-group {
+      display: flex; align-items: center; gap: 28px; padding-right: 28px;
+      white-space: nowrap;
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--burgundy);
+    }
+    .ribbon-group svg { width: 20px; height: 20px; color: var(--rose-deep); opacity: .7; flex: 0 0 auto; }
+    @keyframes ribbonMove { to { transform: translateX(-50%); } }
+
+    /* ============ ПРЕИМУЩЕСТВА ============ */
+    .features { padding: clamp(44px, 5vw, 64px) 0 10px; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .feature {
+      padding: 28px 24px 26px;
+      background: var(--paper); border: 1px solid rgba(110, 43, 58, .07);
+      border-radius: 22px;
+      box-shadow: 0 18px 42px -34px rgba(110, 43, 58, .35);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 26px 46px -30px rgba(110, 43, 58, .38); }
+    .feature-icon {
+      width: 48px; height: 48px; margin-bottom: 18px;
+      display: grid; place-items: center;
+      border-radius: 50%; background: var(--rose-light); color: var(--burgundy);
+    }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.5rem; line-height: 1.1; color: var(--burgundy);
+    }
+    .feature p { color: var(--muted-strong); font-size: .88rem; line-height: 1.55; }
+
+    /* ============ КАТАЛОГ И ПРАЙС ============ */
+    .finish-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: clamp(30px, 4.5vw, 48px); }
+    .finish-card {
+      padding: 28px 26px 26px;
+      background: var(--paper); border: 1px solid rgba(110, 43, 58, .08);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px -40px rgba(110, 43, 58, .38);
+    }
+    .finish-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .finish-icon {
+      width: 46px; height: 46px; flex: 0 0 46px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--rose-light); color: var(--burgundy);
+    }
+    .finish-icon svg { width: 24px; height: 24px; }
+    .finish-card:nth-child(2) .finish-icon { background: #F4EBDF; color: #8A623F; }
+    .finish-card:nth-child(3) .finish-icon { background: var(--sage-light); color: #566A4E; }
+    .finish-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--rose-light); color: var(--burgundy);
+      font-size: .63rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1;
+    }
+    .finish-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .65; }
+    .finish-card:nth-child(2) .finish-tag { background: #F4EBDF; color: #8A623F; }
+    .finish-card:nth-child(3) .finish-tag { background: var(--sage-light); color: #566A4E; }
+    .finish-card h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 1.85rem; line-height: 1.08; color: var(--burgundy);
+    }
+    .finish-card p { color: var(--muted-strong); font-size: .89rem; line-height: 1.6; }
+    .finish-price {
+      display: flex; align-items: baseline; gap: 8px;
+      margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid rgba(110, 43, 58, .1);
+    }
+    .finish-price strong {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 2.15rem; line-height: 1; color: var(--burgundy);
+    }
+    .finish-price span { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .finish-price--custom span {
+      color: var(--burgundy); font-family: var(--font-display);
+      font-weight: 700; font-size: 1.3rem; line-height: 1.15;
+    }
+
+    .price-board {
+      position: relative; overflow: hidden;
+      padding: clamp(24px, 3.6vw, 42px);
+      background: radial-gradient(circle at 100% 0%, rgba(201, 116, 138, .14), transparent 40%), var(--paper);
+      border: 1px solid rgba(110, 43, 58, .08);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px -42px rgba(110, 43, 58, .42);
+    }
+    .price-board-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px;
+    }
+    .price-board-head h3 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(1.95rem, 3vw, 2.55rem); line-height: 1.05; color: var(--burgundy);
+    }
+    .price-board-note { max-width: 330px; color: var(--muted-strong); font-size: .86rem; line-height: 1.55; }
+    .price-table { width: 100%; border-collapse: collapse; }
+    .price-table thead th {
+      padding: 0 14px 12px;
+      text-align: left; font-family: var(--font-body);
+      font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid rgba(110, 43, 58, .16);
+    }
+    .price-table thead th:nth-child(2), .price-table thead th:nth-child(3) { text-align: right; }
+    .price-table thead th:last-child { padding-right: 0; text-align: right; }
+    .price-table tbody tr { border-bottom: 1px solid rgba(110, 43, 58, .08); transition: background-color .2s ease; }
+    .price-table tbody tr:last-child { border-bottom: 0; }
+    .price-table tbody tr:hover { background: rgba(243, 225, 229, .38); }
+    .price-table tbody th {
+      padding: 12px 14px 12px 0;
+      text-align: left; font-size: .9rem; font-weight: 700;
+      color: var(--burgundy); white-space: nowrap;
+    }
+    .qty-num {
+      display: inline-block; min-width: 1.65em; margin-right: 2px;
+      text-align: right; font-family: var(--font-display);
+      font-weight: 700; font-size: 1.65rem; line-height: 1; vertical-align: -2px;
+    }
+    .price-table tbody td {
+      padding: 12px 14px;
+      text-align: right; font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 700; line-height: 1;
+      color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .price-table tbody td:last-child { padding: 8px 0 8px 10px; text-align: right; }
+    .order-row-btn {
+      padding: 9px 17px; font-size: .78rem;
+      background: transparent; color: var(--burgundy);
+      border-color: rgba(110, 43, 58, .22);
+    }
+    .order-row-btn:hover {
+      background: var(--burgundy); border-color: var(--burgundy); color: var(--white-warm);
+      box-shadow: 0 10px 20px -14px rgba(110, 43, 58, .6);
+    }
+    .price-footnote {
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid rgba(110, 43, 58, .1);
+      color: var(--muted-strong); font-size: .86rem; line-height: 1.6; max-width: 760px;
+    }
+
+    /* ============ ГАЛЕРЕЯ ============ */
+    .gallery-section { padding-top: 0; }
+    .gallery-grid { columns: 3; column-gap: 20px; }
+    .gallery-item {
+      position: relative; display: block; width: 100%;
+      margin: 0 0 20px; padding: 0; border: 0; overflow: hidden;
+      border-radius: 22px; background: #EDE2DF; cursor: zoom-in;
+      break-inside: avoid; -webkit-column-break-inside: avoid;
+      box-shadow: 0 18px 42px -30px rgba(110, 43, 58, .45);
+    }
+    .gallery-item img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .65, .3, 1); }
+    .gallery-item::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, transparent 50%, rgba(46, 22, 28, .55) 100%);
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .gallery-item:hover::after, .gallery-item:focus-visible::after { opacity: 1; }
+    .gallery-item:hover img, .gallery-item:focus-visible img { transform: scale(1.045); }
+    .gallery-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+      color: var(--white-warm); font-size: .86rem; font-weight: 600; line-height: 1.35;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+      opacity: 0; transform: translateY(6px); pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .gallery-item:hover .gallery-caption, .gallery-item:focus-visible .gallery-caption { opacity: 1; transform: none; }
+    .gallery-zoom {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 50%; background: rgba(255, 253, 251, .9); color: var(--burgundy);
+      opacity: 0; transform: translateY(-4px); pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .gallery-zoom svg { width: 17px; height: 17px; }
+    .gallery-item:hover .gallery-zoom, .gallery-item:focus-visible .gallery-zoom { opacity: 1; transform: none; }
+    .gallery-cta {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 12px 18px; margin-top: 28px; text-align: center;
+    }
+    .gallery-cta p { color: var(--muted-strong); font-size: .94rem; }
+
+    /* ============ ЛАЙТБОКС ============ */
+    body.lightbox-open { overflow: hidden; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 180;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(52px, 7vw, 72px) clamp(16px, 4vw, 48px) clamp(16px, 4vw, 40px);
+      background: rgba(28, 14, 18, .88);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox-inner {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px; max-width: min(980px, 100%); max-height: 100%; margin: 0;
+      animation: lightboxIn .25s ease both;
+    }
+    @keyframes lightboxIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+    .lightbox-img {
+      max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto;
+      border-radius: 18px; box-shadow: 0 30px 70px -22px rgba(0, 0, 0, .65);
+    }
+    .lightbox-caption { color: var(--white-warm); font-size: .9rem; line-height: 1.45; text-align: center; padding: 0 8px; }
+    .lightbox-close {
+      position: absolute; z-index: 2; top: clamp(14px, 3vw, 22px); right: clamp(14px, 3vw, 22px);
+      width: 46px; height: 46px; padding: 0; display: grid; place-items: center;
+      border: 1px solid rgba(255, 247, 240, .35); border-radius: 50%;
+      background: rgba(255, 247, 240, .12); color: var(--white-warm); cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .lightbox-close:hover { background: rgba(255, 247, 240, .24); border-color: rgba(255, 247, 240, .6); }
+    .lightbox-close svg { width: 20px; height: 20px; }
+
+    @media (max-width: 900px) {
+      .gallery-grid { columns: 2; column-gap: 16px; }
+      .gallery-item { margin-bottom: 16px; }
+    }
+    @media (max-width: 460px) {
+      .gallery-caption { left: 12px; right: 12px; bottom: 10px; font-size: .78rem; }
+      .gallery-zoom { width: 30px; height: 30px; top: 10px; right: 10px; }
+    }
+
+    /* ============ О МАСТЕРЕ ============ */
+    .about-grid {
+      display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      align-items: center; gap: clamp(40px, 6vw, 84px);
+    }
+    .about-visual { position: relative; max-width: 430px; width: 100%; margin-inline: auto; padding: 14px 20px 24px 0; }
+    .about-blob {
+      position: absolute; z-index: 0; inset: 34px 2px 0 34px;
+      border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+      background: linear-gradient(140deg, rgba(201, 116, 138, .4), rgba(243, 225, 229, .85));
+      transform: rotate(-5deg);
+    }
+    .about-photo {
+      position: relative; z-index: 1; aspect-ratio: 4 / 5;
+      border-radius: 34px; border: 9px solid #FFFDFB;
+      box-shadow: var(--shadow);
+    }
+    .about-photo .ph-rose { width: min(46%, 160px); }
+    .about-note {
+      position: absolute; z-index: 2; right: -16px; bottom: 2px;
+      display: flex; align-items: center; gap: 10px;
+      max-width: 250px; padding: 13px 16px; border-radius: 16px;
+      background: #FFFDFB; box-shadow: 0 20px 42px -22px rgba(110, 43, 58, .5);
+      color: var(--burgundy); font-size: .81rem; font-weight: 600; line-height: 1.4;
+    }
+    .about-note svg { width: 26px; height: 26px; color: var(--rose-deep); flex: 0 0 auto; }
+    .about-copy h2 {
+      margin: 16px 0 20px;
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(2.15rem, 4.2vw, 3.4rem); line-height: 1.04; color: var(--burgundy);
+    }
+    .about-copy p { margin-bottom: 16px; color: var(--muted-strong); font-size: .99rem; line-height: 1.75; max-width: 560px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .about-tags li {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 253, 251, .72); border: 1px solid rgba(110, 43, 58, .12);
+      color: var(--muted-strong); font-size: .79rem; font-weight: 600;
+    }
+    .about-tags li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--rose); }
+    .signature {
+      margin-top: 24px;
+      font-family: var(--font-display); font-style: italic; font-weight: 500;
+      font-size: 1.55rem; line-height: 1.25; color: var(--rose-deep);
+    }
+    .signature span { white-space: nowrap; }
+
+    /* ============ КАК ЗАКАЗАТЬ ============ */
+    .how-panel {
+      position: relative; overflow: hidden;
+      padding: clamp(34px, 5.2vw, 68px) clamp(22px, 4.6vw, 60px);
+      border-radius: 40px;
+      background: linear-gradient(135deg, #F6E7EB 0%, #FBF4EE 52%, #EDF1E8 100%);
+      border: 1px solid rgba(110, 43, 58, .08);
+    }
+    .how-panel .section-head { max-width: 640px; }
+    .how-deco {
+      position: absolute; right: -70px; top: -60px; width: 300px;
+      color: var(--burgundy); opacity: .07; transform: rotate(-14deg); pointer-events: none;
+    }
+    .steps {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px; counter-reset: step;
+    }
+    .step { position: relative; padding: 6px 4px 0; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; margin-bottom: 18px;
+      border-radius: 50%; background: rgba(255, 253, 251, .85);
+      border: 1px solid rgba(110, 43, 58, .12);
+      font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--burgundy);
+    }
+    .step h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.5rem; line-height: 1.1; color: var(--burgundy);
+    }
+    .step p { color: var(--muted-strong); font-size: .88rem; line-height: 1.6; }
+    .how-note {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 34px; padding-top: 24px;
+      border-top: 1px solid rgba(110, 43, 58, .12);
+      color: var(--muted-strong); font-size: .89rem; line-height: 1.55;
+    }
+    .how-note svg { width: 22px; height: 22px; color: var(--rose-deep); flex: 0 0 auto; }
+
+    /* ============ ОТЗЫВЫ ============ */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .review-card {
+      display: flex; flex-direction: column; gap: 16px;
+      padding: 28px 26px 26px;
+      background: var(--paper); border: 1px solid rgba(110, 43, 58, .08);
+      border-radius: 24px; box-shadow: 0 20px 50px -40px rgba(110, 43, 58, .4);
+    }
+    .review-stars { display: flex; gap: 4px; color: var(--gold); }
+    .review-stars svg { width: 17px; height: 17px; }
+    .review-card blockquote { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.7; }
+    .review-note { display: inline-block; margin-top: 6px; color: var(--muted-strong); font-size: .86rem; line-height: 1.6; }
+    .review-author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 4px; }
+    .avatar {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--rose-light); color: var(--burgundy);
+      font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1;
+    }
+    .review-card:nth-child(2) .avatar { background: var(--sage-light); color: #566A4E; }
+    .review-card:nth-child(3) .avatar { background: #F1E2D3; color: #8A5B3F; }
+    .review-author strong { display: block; font-size: .92rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .review-author div span { display: block; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    /* ============ ДОСТАВКА И ОПЛАТА ============ */
+    .delivery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .delivery-card {
+      padding: 30px 26px 28px;
+      background: var(--paper); border: 1px solid rgba(110, 43, 58, .08);
+      border-radius: 24px; box-shadow: 0 20px 50px -40px rgba(110, 43, 58, .35);
+    }
+    .delivery-icon {
+      width: 48px; height: 48px; margin-bottom: 18px;
+      display: grid; place-items: center;
+      border-radius: 16px; background: var(--sage-light); color: #566A4E;
+    }
+    .delivery-icon svg { width: 24px; height: 24px; }
+    .delivery-card:nth-child(2) .delivery-icon { background: var(--rose-light); color: var(--burgundy); }
+    .delivery-card:nth-child(3) .delivery-icon { background: #F4EBDF; color: #8A623F; }
+    .delivery-card h3 {
+      margin-bottom: 10px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.6rem; line-height: 1.1; color: var(--burgundy);
+    }
+    .delivery-card p { color: var(--muted-strong); font-size: .9rem; line-height: 1.65; }
+
+    /* ============ FAQ ============ */
+    .faq-grid {
+      display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      align-items: start; gap: clamp(34px, 6vw, 80px);
+    }
+    .faq-intro .section-head { margin-bottom: 26px; }
+    .faq-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--rose-deep); font-size: .92rem; font-weight: 700;
+      text-decoration: none; padding-bottom: 3px;
+      border-bottom: 1px solid rgba(180, 92, 114, .35);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .faq-cta:hover { color: var(--burgundy); border-color: var(--burgundy); }
+    .faq-list {
+      padding: 6px 26px;
+      background: var(--paper); border: 1px solid rgba(110, 43, 58, .08);
+      border-radius: 26px; box-shadow: 0 22px 54px -40px rgba(110, 43, 58, .4);
+    }
+    .faq-item + .faq-item { border-top: 1px solid rgba(110, 43, 58, .09); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      width: 100%; padding: 21px 0;
+      background: none; border: 0; text-align: left;
+      font-size: .97rem; font-weight: 700; line-height: 1.4; color: var(--ink);
+      cursor: pointer; transition: color .2s ease;
+    }
+    .faq-q:hover { color: var(--burgundy); }
+    .faq-icon {
+      position: relative; flex: 0 0 30px; width: 30px; height: 30px;
+      border-radius: 50%; background: var(--rose-light);
+      transition: background-color .25s ease;
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 12px; height: 1.8px; border-radius: 2px; background: var(--burgundy);
+      transform: translate(-50%, -50%);
+      transition: transform .3s ease, background-color .25s ease;
+    }
+    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item.is-open .faq-icon { background: var(--burgundy); }
+    .faq-item.is-open .faq-icon::before,
+    .faq-item.is-open .faq-icon::after { background: var(--white-warm); transform: translate(-50%, -50%); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a p { padding-bottom: 22px; max-width: 640px; color: var(--muted-strong); font-size: .93rem; line-height: 1.7; }
+    .faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+
+    /* ============ КОНТАКТЫ ============ */
+    .contacts-section { padding-top: 0; padding-bottom: clamp(72px, 8vw, 110px); }
+    .contacts-card {
+      position: relative; overflow: hidden;
+      padding: clamp(46px, 6.5vw, 88px) clamp(22px, 6vw, 72px);
+      border-radius: 44px; text-align: center; color: var(--white-warm);
+      background:
+        radial-gradient(circle at 86% 12%, rgba(201, 116, 138, .42), transparent 44%),
+        linear-gradient(135deg, #6E2B3A 0%, #58202F 100%);
+    }
+    .contacts-deco {
+      position: absolute; pointer-events: none; color: var(--white-warm);
+    }
+    .contacts-deco--1 { right: -84px; bottom: -96px; width: 360px; opacity: .09; transform: rotate(-18deg); }
+    .contacts-deco--2 { left: -70px; top: -70px; width: 250px; opacity: .07; transform: rotate(24deg); }
+    .contacts-inner { position: relative; z-index: 1; max-width: 720px; margin-inline: auto; }
+    .contacts-card .eyebrow { justify-content: center; }
+    .contacts-card h2 {
+      margin: 16px 0 18px;
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.02; color: var(--white-warm);
+    }
+    .contacts-card h2 em { color: #F2C6D1; }
+    .contacts-lead { max-width: 560px; margin: 0 auto; color: rgba(255, 247, 240, .84); font-size: 1.02rem; line-height: 1.7; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 0 28px; }
+    .contact-meta {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+      color: rgba(255, 247, 240, .8); font-size: .95rem; font-weight: 500;
+    }
+    .contact-meta a {
+      color: var(--white-warm); text-decoration: none; padding-bottom: 1px;
+      border-bottom: 1px solid rgba(255, 247, 240, .35);
+    }
+    .contact-meta a:hover { border-color: var(--white-warm); }
+    .contact-meta .dot { opacity: .5; }
+
+    /* ============ ПОДВАЛ ============ */
+    .site-footer { padding: 58px 0 26px; border-top: 1px solid rgba(110, 43, 58, .08); }
+    .footer-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 64px); padding-bottom: 40px;
+    }
+    .footer-brand p { margin-top: 16px; max-width: 340px; color: var(--muted-strong); font-size: .9rem; line-height: 1.65; }
+    .footer-col h3 {
+      margin-bottom: 16px;
+      color: var(--rose-deep); font-size: .7rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: var(--muted-strong); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .footer-col a:hover { color: var(--burgundy); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-top: 22px; padding-right: 60px; border-top: 1px solid rgba(110, 43, 58, .08);
+      color: var(--muted); font-size: .78rem;
+    }
+
+    /* ============ КНОПКА НАВЕРХ ============ */
+    .to-top {
+      position: fixed; right: 20px; bottom: 20px; z-index: 45;
+      width: 48px; height: 48px; padding: 0;
+      display: grid; place-items: center;
+      border: 0; border-radius: 50%;
+      background: var(--burgundy); color: var(--white-warm);
+      box-shadow: 0 14px 28px -12px rgba(110, 43, 58, .6);
+      cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity .3s ease, visibility .3s ease, transform .3s ease, background-color .2s ease;
+    }
+    .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+    .to-top:hover { background: #82364A; }
+    .to-top svg { width: 20px; height: 20px; }
+
+    /* ============ АДАПТИВ ============ */
+    @media (max-width: 980px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+      .delivery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 920px) {
+      html { scroll-padding-top: 84px; }
+      .header-inner { min-height: 68px; }
+      .nav, .header-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-menu {
+        display: flex;
+      }
+      .mobile-menu a {
+        padding: 13px 12px; border-radius: 14px;
+        color: var(--ink); font-size: 1rem; font-weight: 600; text-decoration: none;
+      }
+      .mobile-menu a:hover, .mobile-menu a:focus-visible { background: var(--rose-light); color: var(--burgundy); }
+      .mobile-menu .btn-primary { margin-top: 8px; padding: 14px 20px; text-align: center; color: var(--white-warm); }
+      .mobile-menu .btn-primary:hover { background: #82364A; color: var(--white-warm); }
+
+      .hero { padding-top: 42px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+      .hero-copy { max-width: 640px; }
+      .hero-visual { max-width: 400px; margin: 0 auto; }
+      .float-badge--1 { top: 18px; left: 10px; }
+      .float-badge--2 { right: 10px; bottom: 16px; }
+      .hero-bg-rose { width: 380px; right: -170px; top: 40px; opacity: .09; }
+      .petal--1 { left: 5%; top: 9%; }
+      .petal--2 { display: none; }
+      .petal--3 { right: 6%; bottom: 3%; }
+
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 54px; }
+      .about-visual { max-width: 380px; }
+      .about-copy { max-width: 640px; }
+      .about-note { right: 0; }
+      .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    }
+
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: minmax(0, 1fr); max-width: 700px; margin-inline: auto; }
+    }
+
+    @media (max-width: 820px) {
+      .finish-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .delivery-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin-inline: auto; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .price-table thead { display: none; }
+      .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; }
+      .price-table tbody tr {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center; gap: 12px 12px;
+        padding: 16px 0; background: transparent !important;
+      }
+      .price-table tbody th { grid-column: 1; grid-row: 1; padding: 0; font-size: .84rem; }
+      .price-table tbody td { padding: 0; text-align: left; font-size: 1.3rem; }
+      .price-table tbody td::before {
+        display: block; content: attr(data-label); margin-bottom: 3px;
+        font-family: var(--font-body); font-size: .61rem; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+      }
+      .price-table tbody td:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+      .price-table tbody td:nth-of-type(2) { grid-column: 2; grid-row: 2; text-align: left; }
+      .price-table tbody td:nth-of-type(3) { grid-column: 2; grid-row: 1; padding: 0; text-align: right; }
+      .price-board-note { max-width: 480px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(1180px, 100% - 36px); }
+      .features-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; }
+      .steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .hero-facts { gap: 14px 18px; }
+      .hero-facts strong { font-size: 1.3rem; }
+      .hero-facts span { font-size: .7rem; }
+      .float-badge { padding: 10px 13px; font-size: .73rem; }
+      .float-badge svg { width: 17px; height: 17px; }
+      .about-tags li { font-size: .75rem; }
+      .faq-list { padding: 6px 20px; }
+      .faq-q { padding: 18px 0; font-size: .93rem; }
+      .review-card { padding: 24px 22px; }
+      .section-head h2 { font-size: clamp(2.05rem, 9vw, 2.8rem); }
+      .contacts-card { border-radius: 34px; }
+    }
+
+    @media (max-width: 460px) {
+      .logo-text strong { font-size: 1.32rem; }
+      .logo-text small { font-size: .56rem; letter-spacing: .13em; }
+      .logo-mark { width: 38px; height: 38px; flex-basis: 38px; }
+      .logo-mark svg { width: 24px; height: 24px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-actions .btn-ghost { flex-basis: auto; }
+      .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .hero-facts span { display: block; }
+      .about-visual { padding-right: 0; }
+      .about-note { right: 8px; bottom: 8px; padding: 10px 12px; font-size: .74rem; }
+      .about-note svg { width: 21px; height: 21px; }
+      .contact-actions { flex-direction: column; align-items: stretch; }
+      .contact-actions .btn { width: 100%; }
+      .footer-grid { grid-template-columns: minmax(0, 1fr); }
+      .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+      .ribbon-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- SVG-спрайт: роза, лепесток, звезда -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="rose-line" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path transform="rotate(60 100 100)" d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path transform="rotate(120 100 100)" d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path transform="rotate(180 100 100)" d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path transform="rotate(240 100 100)" d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path transform="rotate(300 100 100)" d="M100 100C84 79 84 46 100 30 116 46 116 79 100 100Z"/>
+        <path d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(30 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(90 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(150 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(210 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(270 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path transform="rotate(330 100 100)" d="M100 100C90 86 90 64 100 54 110 64 110 86 100 100Z"/>
+        <path d="M100 100c-5-7-1-16 7-17 9 4 11 15 5 23-8 8-22 7-29-3-8-12-3-28 11-34 17-7 37 5 40 24 3 21-15 38-35 38-23 0-41-19-40-43"/>
+      </g>
+    </symbol>
+    <symbol id="rose-icon" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 24C18 19 18 10 24 6c6 4 6 13 0 18Z"/>
+        <path transform="rotate(72 24 24)" d="M24 24C18 19 18 10 24 6c6 4 6 13 0 18Z"/>
+        <path transform="rotate(144 24 24)" d="M24 24C18 19 18 10 24 6c6 4 6 13 0 18Z"/>
+        <path transform="rotate(216 24 24)" d="M24 24C18 19 18 10 24 6c6 4 6 13 0 18Z"/>
+        <path transform="rotate(288 24 24)" d="M24 24C18 19 18 10 24 6c6 4 6 13 0 18Z"/>
+        <path d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <path transform="rotate(36 24 24)" d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <path transform="rotate(108 24 24)" d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <path transform="rotate(180 24 24)" d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <path transform="rotate(252 24 24)" d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <path transform="rotate(324 24 24)" d="M24 24C20 20 20 13.5 24 10.5c4 3.5 4 9.5 0 13.5Z"/>
+        <circle cx="24" cy="24" r="2.3"/>
+      </g>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 40 48">
+      <path d="M20 2C7 12 4 29 20 46c16-17 13-34 0-44Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.85 5.95 6.55.88-4.8 4.56 1.2 6.5L12 17.4 6.2 20.5l1.2-6.5L2.6 9.44l6.55-.88L12 2.6Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="На главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+        </span>
+        <span class="logo-text">
+          <strong data-setting="brand">Satin Rose Delight</strong>
+          <small>розы из атласных лент</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О мастере</a>
+        <a href="#how">Как заказать</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="#" data-link="whatsapp">Написать</a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация" hidden>
+      <a href="#catalog">Каталог</a>
+      <a href="#works">Работы</a>
+      <a href="#about">О мастере</a>
+      <a href="#how">Как заказать</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-primary" href="#" data-link="whatsapp">Написать нам</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <svg class="hero-bg-rose" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-line"/></svg>
+      <svg class="petal petal--1" viewBox="0 0 40 48" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal petal--2" viewBox="0 0 40 48" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="petal petal--3" viewBox="0 0 40 48" aria-hidden="true"><use href="#petal"/></svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Ручная работа · <span data-setting="city">Донецк</span></p>
+          <h1 id="hero-title">
+            <span class="h1-line">Розы из атласных</span>
+            <span class="h1-line">лент, <em>которые не вянут</em></span>
+          </h1>
+          <p class="hero-lead">
+            Нежные розы ручной работы из атласных лент — подарок, который останется
+            навсегда. Делаю любой размер и декор: с блёстками или без, со вставками,
+            в коробке или корзине — под ваш повод.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#catalog">
+              Смотреть букеты
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#" data-link="whatsapp">Написать нам</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>100%</strong><span>ручная работа</span></li>
+            <li><strong>За неделю</strong><span>до нужной даты</span></li>
+            <li><strong>от 60 ₽</strong><span>за одну розу</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="photo hero-photo ph-hero">
+              <div class="photo-fallback" aria-hidden="true">
+                <svg class="ph-rose" viewBox="0 0 200 200"><use href="#rose-line"/></svg>
+                <span class="ph-label">Фото букета</span>
+              </div>
+              <img class="photo-img" src="images/hero.jpg" alt="Букет из красных атласных роз ручной работы" onerror="this.classList.add('is-missing')">
+            </div>
+          </div>
+          <div class="float-badge float-badge--1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#rose-icon"/></svg>
+            <span>100% ручная работа</span>
+          </div>
+          <div class="float-badge float-badge--2">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#rose-icon"/></svg>
+            <span>Сделано с любовью</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ БЕГУЩАЯ ЛЕНТА ============ -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <span>ручная работа</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>атласные ленты</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>не вянут</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>любой цвет</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>сделано с любовью</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>заказ за неделю</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+        </div>
+        <div class="ribbon-group">
+          <span>ручная работа</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>атласные ленты</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>не вянут</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>любой цвет</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>сделано с любовью</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+          <span>заказ за неделю</span>
+          <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ПРЕИМУЩЕСТВА ============ -->
+    <section class="features" aria-label="Почему мои розы особенные">
+      <div class="container">
+        <div class="features-grid reveal">
+          <article class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#rose-icon"/></svg>
+            </div>
+            <h3>Ручная работа</h3>
+            <p>Каждая роза собирается вручную из атласных лепестков — без шаблонов и штамповки.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8-4.8-1.7 4.8-1.7L11 3.5Z"/>
+                <path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+              </svg>
+            </div>
+            <h3>Не вянут годами</h3>
+            <p>Роза из ленты не требует воды и не осыпается. При аккуратном хранении радует годами.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 0 18h1.2a2.1 2.1 0 0 0 1.4-3.6c-.6-.6-.3-1.7.6-1.9h2.3a4 4 0 0 0 4-4C20.5 6.7 16.8 3 12 3Z"/>
+                <circle cx="7.6" cy="11.5" r="1.1" fill="currentColor" stroke="none"/>
+                <circle cx="10" cy="7.4" r="1.1" fill="currentColor" stroke="none"/>
+                <circle cx="14.6" cy="7.8" r="1.1" fill="currentColor" stroke="none"/>
+                <circle cx="17.2" cy="11.2" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Любой размер и декор</h3>
+            <p>Сделаю с блёстками или без, добавлю вставки, соберу в коробке или корзине — как захотите.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v6.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V12"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+              </svg>
+            </div>
+            <h3>Готовый подарок</h3>
+            <p>Бережно упакую в коробку или крафт с лентой — останется только вручить.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КАТАЛОГ И ПРАЙС ============ -->
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Каталог и прайс</p>
+          <h2 id="catalog-title">Выберите размер <em>и декор</em></h2>
+          <p>Цена зависит от количества роз и блёсток — цвет на стоимость не влияет, выбирайте любой оттенок. А вставки, корзины и необычные размеры соберу на заказ.</p>
+        </div>
+
+        <div class="finish-grid reveal">
+          <article class="finish-card">
+            <div class="finish-top">
+              <span class="finish-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>
+              </span>
+              <span class="finish-tag">Классика</span>
+            </div>
+            <h3>Без блёсток</h3>
+            <p>Гладкие атласные лепестки без блеска — нежно, аккуратно и на каждый день.</p>
+            <div class="finish-price">
+              <strong>60 ₽</strong>
+              <span>за одну розу</span>
+            </div>
+          </article>
+
+          <article class="finish-card">
+            <div class="finish-top">
+              <span class="finish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8-4.8-1.7 4.8-1.7L11 3.5Z"/>
+                  <path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+                </svg>
+              </span>
+              <span class="finish-tag">Праздник</span>
+            </div>
+            <h3>С блёстками</h3>
+            <p>Лёгкий блеск на лепестках — для дня рождения, свидания или красивой фотосессии.</p>
+            <div class="finish-price">
+              <strong>70 ₽</strong>
+              <span>за одну розу</span>
+            </div>
+          </article>
+
+          <article class="finish-card">
+            <div class="finish-top">
+              <span class="finish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a9 9 0 1 0 0 18h1.2a2.1 2.1 0 0 0 1.4-3.6c-.6-.6-.3-1.7.6-1.9h2.3a4 4 0 0 0 4-4C20.5 6.7 16.8 3 12 3Z"/>
+                  <circle cx="7.6" cy="11.5" r="1.1" fill="currentColor" stroke="none"/>
+                  <circle cx="10" cy="7.4" r="1.1" fill="currentColor" stroke="none"/>
+                  <circle cx="14.6" cy="7.8" r="1.1" fill="currentColor" stroke="none"/>
+                  <circle cx="17.2" cy="11.2" r="1.1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="finish-tag">На заказ</span>
+            </div>
+            <h3>Любое оформление</h3>
+            <p>Вставки, корзины, коробки, другие размеры и цвета — делаю всё, что захотите.</p>
+            <div class="finish-price finish-price--custom">
+              <span>Цена — по договорённости</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="price-board reveal">
+          <div class="price-board-head">
+            <h3 id="price-title">Прайс-лист</h3>
+            <p class="price-board-note">Цены за букет целиком. Любой цвет — без доплаты.</p>
+          </div>
+
+          <table class="price-table" aria-labelledby="price-title">
+            <thead>
+              <tr>
+                <th scope="col">Количество роз</th>
+                <th scope="col">Без блёсток</th>
+                <th scope="col">С блёстками</th>
+                <th scope="col">Заказать</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="qty-num">1</span> роза</th>
+                <td data-label="Без блёсток">60 ₽</td>
+                <td data-label="С блёстками">70 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Одна роза">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">3</span> розы</th>
+                <td data-label="Без блёсток">180 ₽</td>
+                <td data-label="С блёстками">210 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 3 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">5</span> роз</th>
+                <td data-label="Без блёсток">300 ₽</td>
+                <td data-label="С блёстками">350 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 5 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">7</span> роз</th>
+                <td data-label="Без блёсток">420 ₽</td>
+                <td data-label="С блёстками">490 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 7 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">9</span> роз</th>
+                <td data-label="Без блёсток">540 ₽</td>
+                <td data-label="С блёстками">630 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 9 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">11</span> роз</th>
+                <td data-label="Без блёсток">660 ₽</td>
+                <td data-label="С блёстками">770 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 11 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">15</span> роз</th>
+                <td data-label="Без блёсток">900 ₽</td>
+                <td data-label="С блёстками">1 050 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 15 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">19</span> роз</th>
+                <td data-label="Без блёсток">1 140 ₽</td>
+                <td data-label="С блёстками">1 330 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 19 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">25</span> роз</th>
+                <td data-label="Без блёсток">1 500 ₽</td>
+                <td data-label="С блёстками">1 750 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 25 роз">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">31</span> роза</th>
+                <td data-label="Без блёсток">1 860 ₽</td>
+                <td data-label="С блёстками">2 170 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 31 розы">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">41</span> роза</th>
+                <td data-label="Без блёсток">2 460 ₽</td>
+                <td data-label="С блёстками">2 870 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 41 розы">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">51</span> роза</th>
+                <td data-label="Без блёсток">3 060 ₽</td>
+                <td data-label="С блёстками">3 570 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 51 розы">Заказать</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="qty-num">101</span> роза</th>
+                <td data-label="Без блёсток">6 060 ₽</td>
+                <td data-label="С блёстками">7 070 ₽</td>
+                <td class="price-order"><a class="btn order-row-btn" href="#" data-order="Букет из 101 розы">Заказать</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="price-footnote">Нужного количества нет в списке? Напишите — посчитаю. Вставки, корзины и другое оформление обсуждаем индивидуально.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ГАЛЕРЕЯ ============ -->
+    <section class="section gallery-section" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Примеры работ</p>
+          <h2 id="works-title">Как это выглядит <em>вживую</em></h2>
+          <p>Несколько букетов, которые уже нашли своих людей. Цвет, размер и декор можно повторить или собрать свой.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <button class="gallery-item" type="button" data-caption="Нежно-розовый букет" aria-label="Открыть фото: нежно-розовый букет">
+            <img src="images/work-7.jpg" alt="Букет из нежно-розовых атласных роз в бежевой упаковке" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Нежно-розовый букет</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+
+          <button class="gallery-item" type="button" data-caption="Красные розы с блёстками" aria-label="Открыть фото: красные розы с блёстками">
+            <img src="images/work-4.jpg" alt="Букет из красных атласных роз с блёстками в белой упаковке" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Красные розы с блёстками</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+
+          <button class="gallery-item" type="button" data-caption="Три букета в зеркале" aria-label="Открыть фото: три букета в зеркале">
+            <img src="images/work-2.jpg" alt="Три букета из атласных роз в отражении зеркала" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Три букета</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+
+          <button class="gallery-item" type="button" data-caption="Новогодний букет" aria-label="Открыть фото: новогодний букет">
+            <img src="images/work-5.jpg" alt="Большой букет из тёмно-красных атласных роз с бантом и бусами у ёлки" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Новогодний букет</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+
+          <button class="gallery-item" type="button" data-caption="Красные и графитовые розы" aria-label="Открыть фото: красные и графитовые розы">
+            <img src="images/work-3.jpg" alt="Букет из красных и графитовых атласных роз" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Красные и графитовые</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+
+          <button class="gallery-item" type="button" data-caption="Красные розы в белой упаковке" aria-label="Открыть фото: красные розы в белой упаковке">
+            <img src="images/work-6.jpg" alt="Букет из красных атласных роз в белой упаковке с красной лентой" loading="lazy">
+            <span class="gallery-caption" aria-hidden="true">Красные розы в белой упаковке</span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span>
+          </button>
+        </div>
+
+        <div class="gallery-cta">
+          <p>Понравилась какая-то работа? Соберу такую же или придумаем свою.</p>
+          <a class="btn btn-primary" href="#" data-link="whatsapp">Написать мне</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <figure class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+        <img class="lightbox-img" src="" alt="">
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ О МАСТЕРЕ ============ -->
+    <section class="section section--tint" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-blob" aria-hidden="true"></div>
+          <div class="photo about-photo ph-about">
+            <div class="photo-fallback" aria-hidden="true">
+              <svg class="ph-rose" viewBox="0 0 200 200"><use href="#rose-line"/></svg>
+              <span class="ph-label">Фото мастера</span>
+            </div>
+            <img class="photo-img" src="images/master.jpg" alt="Илона с букетами из атласных лент" loading="lazy" onerror="this.classList.add('is-missing')">
+          </div>
+          <div class="about-note">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#rose-icon"/></svg>
+            <span>Каждая роза собирается вручную</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="eyebrow">О мастере</p>
+          <h2 id="about-title">Привет, меня зовут <em><span data-setting="masterName">Илона</span></em></h2>
+          <p>
+            Я делаю розы из атласных лент — нежные, объёмные и совсем как настоящие.
+            Только, в отличие от живых, они не вянут и не требуют ухода.
+          </p>
+          <p>
+            Всё начинается с выбора ленты: оттенок, ширина, плотность. Каждый лепесток
+            я собираю вручную — на небольшой букет уходит несколько часов, а на большую
+            композицию — пара уютных вечеров.
+          </p>
+          <p>
+            Мне нравится, что такую розу можно подарить и через год, и через пять лет —
+            и она останется всё такой же. Поэтому я собираю всё под ваш запрос: любой
+            размер, с блёстками или без, со вставками, в коробке или корзине.
+          </p>
+          <ul class="about-tags" aria-label="О работе">
+            <li>Атласные ленты</li>
+            <li>Ручная сборка</li>
+            <li>Любой размер и декор</li>
+          </ul>
+          <p class="signature">— <span data-setting="masterName">Илона</span>, создательница «<span data-setting="brand">Satin Rose Delight</span>»</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КАК ЗАКАЗАТЬ ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how-panel reveal">
+          <svg class="how-deco" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-line"/></svg>
+          <div class="section-head center">
+            <p class="eyebrow">Как заказать</p>
+            <h2 id="how-title">Четыре шага <em>до вашего букета</em></h2>
+            <p>Всё просто и без лишней суеты. Заказ лучше оформить минимум за неделю до нужной даты — даже если вы ещё не выбрали цвет.</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">01</span>
+              <h3>Пишете мне</h3>
+              <p>В WhatsApp или Telegram: расскажите, для кого букет, какой повод и примерный бюджет.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">02</span>
+              <h3>Выбираем детали</h3>
+              <p>Цвет, размер, блёстки, вставки и упаковка. Подскажу, что будет смотреться лучше всего.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">03</span>
+              <h3>Делаю вручную</h3>
+              <p>Делаю вручную — срок зависит от размера и сложности букета. Перед передачей обязательно покажу фото готовой работы.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">04</span>
+              <h3>Передаю лично</h3>
+              <p>Самовывоз в городе <span data-setting="city">Донецк</span>: договоримся о месте и времени. Доставки нет.</p>
+            </li>
+          </ol>
+
+          <p class="how-note">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#rose-icon"/></svg>
+            <span>Обычно отвечаю в течение дня. Напишите, даже если ещё не решили с цветом или блёстками, — помогу выбрать.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ОТЗЫВЫ ============ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Слова, которые <em>греют</em></h2>
+          <p>Настоящие отзывы из Telegram — от тех, кто уже получил свои розы.</p>
+        </div>
+
+        <div class="reviews-grid reveal">
+          <article class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+            </div>
+            <blockquote>«Букет очень красивый, понравился, спасибо большое за работу мастеру)»</blockquote>
+            <footer class="review-author">
+              <span class="avatar" aria-hidden="true">П</span>
+              <div><strong>Покупательница</strong><span>Telegram · большой букет</span></div>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+            </div>
+            <blockquote>«Спасибо, маме очень приятно 😊»</blockquote>
+            <footer class="review-author">
+              <span class="avatar" aria-hidden="true">П</span>
+              <div><strong>Покупательница</strong><span>Telegram · букет в подарок маме</span></div>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+            </div>
+            <blockquote>«❤️😍😍😍😍»<br><span class="review-note">Фото букета из красных роз и море восторженных реакций — отзыв без лишних слов.</span></blockquote>
+            <footer class="review-author">
+              <span class="avatar" aria-hidden="true">Н</span>
+              <div><strong>Ната</strong><span>Telegram · букет из красных роз</span></div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ДОСТАВКА И ОПЛАТА ============ -->
+    <section class="section section--tint" id="delivery" aria-labelledby="delivery-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Условия заказа</p>
+          <h2 id="delivery-title">Важно знать <em>заранее</em></h2>
+          <p>Работаю по предзаказу: пишите минимум за неделю, предоплата 50%, доставки нет — только самовывоз в городе <span data-setting="city">Донецк</span>.</p>
+        </div>
+
+        <div class="delivery-grid reveal">
+          <article class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Самовывоз</h3>
+            <p>В городе <span data-setting="city">Донецк</span>. Договоримся о месте и времени в переписке. Доставки нет — только самовывоз.</p>
+          </article>
+
+          <article class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+                <path d="M3 10h18"/>
+                <path d="M8 3v4M16 3v4"/>
+                <path d="M8 15h3M13 15h3"/>
+              </svg>
+            </div>
+            <h3>Заказ за неделю</h3>
+            <p>Напишите минимум за 7 дней до нужной даты — так я точно успею собрать букет вручную.</p>
+          </article>
+
+          <article class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                <path d="M2.5 10h19"/>
+                <path d="M6.5 15h4"/>
+              </svg>
+            </div>
+            <h3>Предоплата 50%</h3>
+            <p>Для заказа — предоплата 50% переводом на карту. Детали оплаты обсудим в переписке.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ КОНТАКТЫ ============ -->
+    <section class="section contacts-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="contacts-card reveal">
+          <svg class="contacts-deco contacts-deco--1" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-line"/></svg>
+          <svg class="contacts-deco contacts-deco--2" viewBox="0 0 200 200" aria-hidden="true"><use href="#rose-line"/></svg>
+
+          <div class="contacts-inner">
+            <p class="eyebrow eyebrow--light">Контакты</p>
+            <h2 id="contacts-title">Хотите такие <em>розы?</em></h2>
+            <p class="contacts-lead">
+              Напишите мне — пришлю актуальные фото, подберём цвет и обсудим заказ.
+              Отвечаю обычно в течение дня.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn-light btn-lg" href="#" data-link="whatsapp">Написать в WhatsApp</a>
+              <a class="btn btn-outline-light btn-lg" href="#" data-link="telegram">Telegram</a>
+              <a class="btn btn-outline-light btn-lg" href="#" data-link="vk">ВКонтакте</a>
+            </div>
+            <p class="contact-meta">
+              <a href="#" data-link="phone" data-setting="phoneDisplay">+7 (949) 481-85-42</a>
+              <span class="dot" aria-hidden="true">·</span>
+              <span data-setting="city">Донецк</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         ЗАМЕНИТЕ ЗДЕСЬ: название, имя, город и контакты.
+         После изменений сохраните файл и обновите страницу.
+         ============================================================ */
+      const SETTINGS = {
+        brand: 'Satin Rose Delight',              // название бренда
+        masterName: 'Илона',                   // имя мастера
+        city: 'Донецк',                      // город
+        phoneDisplay: '+7 (949) 481-85-42',  // телефон, как он показывается на сайте
+        phoneRaw: '+79494818542',            // тот же телефон для звонка (цифры с +)
+        whatsapp: '79494818542',             // WhatsApp: цифры без +, пробелов и скобок
+        telegram: 'i180l',                   // Telegram: ник без @
+        vk: ''                               // ссылка на ВКонтакте; пусто — кнопка скрыта
+      };
+
+      const DEFAULT_WA_MESSAGE = 'Здравствуйте! Хочу заказать розы из атласных лент. Подскажите, пожалуйста, цены и наличие.';
+
+      /* --- Тексты из настроек --- */
+      document.querySelectorAll('[data-setting]').forEach(function (el) {
+        const key = el.dataset.setting;
+        if (Object.prototype.hasOwnProperty.call(SETTINGS, key)) {
+          el.textContent = SETTINGS[key];
+        }
+      });
+      document.title = SETTINGS.brand + ' — розы из атласных лент ручной работы';
+
+      /* --- Ссылки: телефон, WhatsApp, Telegram, VK --- */
+      const waDefault = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(DEFAULT_WA_MESSAGE);
+      const tgUrl = 'https://t.me/' + SETTINGS.telegram;
+
+      document.querySelectorAll('[data-link]').forEach(function (a) {
+        const type = a.dataset.link;
+        if (type === 'phone') {
+          a.href = 'tel:' + SETTINGS.phoneRaw;
+        } else if (type === 'whatsapp') {
+          a.href = waDefault;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        } else if (type === 'telegram') {
+          a.href = tgUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        } else if (type === 'vk') {
+          if (!SETTINGS.vk) {
+            (a.closest('li') || a).hidden = true;
+            return;
+          }
+          a.href = SETTINGS.vk;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+      });
+
+      /* --- Кнопки «Заказать»: ссылка в WhatsApp с готовым сообщением --- */
+      document.querySelectorAll('[data-order]').forEach(function (a) {
+        const name = a.dataset.order;
+        const message = 'Здравствуйте! Хочу заказать: «' + name + '». Подскажите, пожалуйста, наличие и помогите выбрать цвет и оформление.';
+        a.href = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(message);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+
+      /* --- Шапка: тень при скролле, кнопка «наверх» --- */
+      const header = document.getElementById('site-header');
+      const toTop = document.querySelector('.to-top');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        const y = window.scrollY || window.pageYOffset;
+        header.classList.toggle('is-scrolled', y > 8);
+        if (toTop) toTop.classList.toggle('is-visible', y > 600);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (toTop) {
+        toTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      /* --- Мобильное меню --- */
+      const menuToggle = document.querySelector('.menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      function setMenu(open) {
+        if (!menuToggle || !mobileMenu) return;
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        mobileMenu.hidden = !open;
+        header.classList.toggle('menu-open', open);
+      }
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenu(!isOpen);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { setMenu(false); });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+              setMenu(false);
+              menuToggle.focus();
+            }
+          }
+        });
+
+        const desktopQuery = window.matchMedia('(min-width: 921px)');
+        const closeOnDesktop = function () { if (desktopQuery.matches) setMenu(false); };
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', closeOnDesktop);
+        else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
+      }
+
+      /* --- Галерея и лайтбокс --- */
+      const galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = lightbox ? lightbox.querySelector('.lightbox-img') : null;
+      const lightboxCaption = lightbox ? lightbox.querySelector('.lightbox-caption') : null;
+      const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
+      let lastGalleryItem = null;
+
+      function openLightbox(item) {
+        const img = item.querySelector('img');
+        if (!lightbox || !lightboxImg || !img) return;
+        lastGalleryItem = item;
+        lightboxImg.src = img.getAttribute('src');
+        lightboxImg.alt = img.getAttribute('alt') || '';
+        if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || img.getAttribute('alt') || '';
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('lightbox-open');
+        if (lightboxImg) {
+          lightboxImg.removeAttribute('src');
+          lightboxImg.alt = '';
+        }
+        if (lastGalleryItem) lastGalleryItem.focus();
+      }
+
+      galleryItems.forEach(function (item) {
+        item.addEventListener('click', function () { openLightbox(item); });
+      });
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+        });
+      }
+
+      /* --- Появление блоков при скролле --- */
+      const revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      /* --- Активный пункт меню при прокрутке --- */
+      const navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+      const observedSections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+      if ('IntersectionObserver' in window && navLinks.length) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const hash = '#' + entry.target.id;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('is-active', link.getAttribute('href') === hash);
+            });
+          });
+        }, { rootMargin: '-42% 0px -50% 0px', threshold: 0 });
+
+        observedSections.forEach(function (section) { sectionObserver.observe(section); });
+      }
+    })();
+  </script>
+</body>
+</html>

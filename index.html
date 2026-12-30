@@ -1473,16 +1473,16 @@
         <div class="about-copy reveal">
           <p class="eyebrow">О мастере</p>
           <h2 id="about-title">Привет, меня зовут <em><span data-setting="masterName">Илона</span></em></h2>
-          <p>
+          <p class="about-text">
             Я делаю розы из атласных лент — нежные, объёмные и совсем как настоящие.
             Только, в отличие от живых, они не вянут и не требуют ухода.
           </p>
-          <p>
+          <p class="about-text">
             Всё начинается с выбора ленты: оттенок, ширина, плотность. Каждый лепесток
             я собираю вручную — на небольшой букет уходит несколько часов, а на большую
             композицию — пара уютных вечеров.
           </p>
-          <p>
+          <p class="about-text">
             Мне нравится, что такую розу можно подарить и через год, и через пять лет —
             и она останется всё такой же. Поэтому я собираю всё под ваш запрос: любой
             размер, с блёстками или без, со вставками, в коробке или корзине.
@@ -1522,7 +1522,7 @@
             <li class="step">
               <span class="step-num">03</span>
               <h3>Делаю вручную</h3>
-              <p>Делаю вручную — срок зависит от размера и сложности букета. Перед передачей обязательно покажу фото готовой работы.</p>
+              <p>Срок зависит от размера и сложности букета. Перед передачей обязательно покажу фото готовой работы.</p>
             </li>
             <li class="step">
               <span class="step-num">04</span>
@@ -1684,99 +1684,355 @@
     (function () {
       'use strict';
 
-      /* ============================================================
-         ЗАМЕНИТЕ ЗДЕСЬ: название, имя, город и контакты.
-         После изменений сохраните файл и обновите страницу.
-         ============================================================ */
-      const SETTINGS = {
-        brand: 'Satin Rose Delight',              // название бренда
-        masterName: 'Илона',                   // имя мастера
-        city: 'Донецк',                      // город
-        phoneDisplay: '+7 (949) 481-85-42',  // телефон, как он показывается на сайте
-        phoneRaw: '+79494818542',            // тот же телефон для звонка (цифры с +)
-        whatsapp: '79494818542',             // WhatsApp: цифры без +, пробелов и скобок
-        telegram: 'i180l',                   // Telegram: ник без @
-        vk: ''                               // ссылка на ВКонтакте; пусто — кнопка скрыта
+      /* Значения по умолчанию. Основной контент лежит в content/site.json
+         и редактируется через CMS (Pages CMS). Если файл не загрузится
+         (например, сайт открыт двойным кликом без сервера), остаётся
+         статичная версия страницы и эти настройки. */
+      const DEFAULTS = {
+        brand: 'Satin Rose Delight',
+        masterName: 'Илона',
+        city: 'Донецк',
+        phoneDisplay: '+7 (949) 481-85-42',
+        phoneRaw: '+79494818542',
+        whatsapp: '79494818542',
+        telegram: 'i180l',
+        vk: ''
       };
+      const SETTINGS = Object.assign({}, DEFAULTS);
 
       const DEFAULT_WA_MESSAGE = 'Здравствуйте! Хочу заказать розы из атласных лент. Подскажите, пожалуйста, цены и наличие.';
-
-      /* --- Тексты из настроек --- */
-      document.querySelectorAll('[data-setting]').forEach(function (el) {
-        const key = el.dataset.setting;
-        if (Object.prototype.hasOwnProperty.call(SETTINGS, key)) {
-          el.textContent = SETTINGS[key];
-        }
-      });
-
-      /* --- Ссылки: телефон, WhatsApp, Telegram, VK --- */
-      const waDefault = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(DEFAULT_WA_MESSAGE);
-      const tgUrl = 'https://t.me/' + SETTINGS.telegram;
-
-      document.querySelectorAll('[data-link]').forEach(function (a) {
-        const type = a.dataset.link;
-        if (type === 'phone') {
-          a.href = 'tel:' + SETTINGS.phoneRaw;
-        } else if (type === 'whatsapp') {
-          a.href = waDefault;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        } else if (type === 'telegram') {
-          a.href = tgUrl;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        } else if (type === 'vk') {
-          if (!SETTINGS.vk) {
-            (a.closest('li') || a).hidden = true;
-            return;
-          }
-          a.href = SETTINGS.vk;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-      });
-
-      /* --- Кнопки «Заказать»: ссылка в WhatsApp с готовым сообщением --- */
-      document.querySelectorAll('[data-order]').forEach(function (a) {
-        const name = a.dataset.order;
-        const message = 'Здравствуйте! Хочу заказать: «' + name + '». Подскажите, пожалуйста, наличие и помогите выбрать цвет и оформление.';
-        a.href = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(message);
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-      });
-
-      /* --- Шапка: тень при скролле, кнопка «наверх» --- */
-      const header = document.getElementById('site-header');
-      const toTop = document.querySelector('.to-top');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const CONTENT_URL = 'content/site.json?t=' + Date.now();
 
-      function onScroll() {
-        const y = window.scrollY || window.pageYOffset;
-        header.classList.toggle('is-scrolled', y > 8);
-        if (toTop) toTop.classList.toggle('is-visible', y > 600);
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
 
-      if (toTop) {
-        toTop.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      function fmt(value) {
+        return String(value == null ? '' : value)
+          .replace(/\{city\}/g, SETTINGS.city || '')
+          .replace(/\{brand\}/g, SETTINGS.brand || '')
+          .replace(/\{master\}/g, SETTINGS.masterName || '');
+      }
+
+      function asset(path) {
+        return String(path || '').replace(/^\/+/, '').replace(/^images\/images\//, 'images/');
+      }
+
+      function setPhoto(selector, path, alt) {
+        const img = document.querySelector(selector);
+        if (!img || !path) return;
+        img.classList.remove('is-missing');
+        img.setAttribute('src', asset(path));
+        if (alt) img.setAttribute('alt', fmt(alt));
+      }
+
+      function setSectionHead(section, eyebrow, lead, accent, intro) {
+        if (!section) return;
+        const e = section.querySelector('.section-head .eyebrow');
+        if (e && eyebrow !== undefined) e.textContent = fmt(eyebrow);
+        const h2 = section.querySelector('.section-head h2');
+        if (h2 && (lead !== undefined || accent !== undefined)) {
+          h2.innerHTML = esc(fmt(lead || '')) + (accent ? ' <em>' + esc(fmt(accent)) + '</em>' : '');
+        }
+        const p = section.querySelector('.section-head p:not(.eyebrow)');
+        if (p && intro !== undefined) p.textContent = fmt(intro);
+      }
+
+      const ICON_ROSE = '<svg viewBox="0 0 48 48"><use href="#rose-icon"/></svg>';
+      const ICON_SPARKLES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8-4.8-1.7 4.8-1.7L11 3.5Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>';
+      const ICON_PALETTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.1 2.1 0 0 0 1.4-3.6c-.6-.6-.3-1.7.6-1.9h2.3a4 4 0 0 0 4-4C20.5 6.7 16.8 3 12 3Z"/><circle cx="7.6" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="11.2" r="1.1" fill="currentColor" stroke="none"/></svg>';
+      const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+      const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/><path d="M8 15h3M13 15h3"/></svg>';
+      const ICON_CARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>';
+      const ICON_ZOOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg>';
+      const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
+      const FINISH_ICONS = [ICON_ROSE, ICON_SPARKLES, ICON_PALETTE];
+      const CONDITION_ICONS = [ICON_PIN, ICON_CAL, ICON_CARD];
+
+      async function loadContent() {
+        try {
+          const res = await fetch(CONTENT_URL, { cache: 'no-store' });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function applyContent(data) {
+        if (!data || typeof data !== 'object') return;
+
+        if (data.settings) {
+          SETTINGS.brand = data.settings.brand || SETTINGS.brand;
+          SETTINGS.masterName = data.settings.master_name || SETTINGS.masterName;
+          SETTINGS.city = data.settings.city || SETTINGS.city;
+          SETTINGS.phoneDisplay = data.settings.phone_display || SETTINGS.phoneDisplay;
+          SETTINGS.phoneRaw = data.settings.phone_raw || SETTINGS.phoneRaw;
+          SETTINGS.whatsapp = data.settings.whatsapp || SETTINGS.whatsapp;
+          SETTINGS.telegram = data.settings.telegram || SETTINGS.telegram;
+          if (typeof data.settings.vk === 'string') SETTINGS.vk = data.settings.vk;
+        }
+
+        if (data.seo) {
+          if (data.seo.title) document.title = fmt(data.seo.title);
+          if (data.seo.description) {
+            const md = document.querySelector('meta[name="description"]');
+            if (md) md.setAttribute('content', fmt(data.seo.description));
+          }
+        }
+
+        /* --- Первый экран --- */
+        if (data.hero) {
+          const lead = document.querySelector('.hero-lead');
+          if (lead && data.hero.lead) lead.textContent = fmt(data.hero.lead);
+          if (data.hero.image) setPhoto('.hero-photo img', data.hero.image);
+          const facts = document.querySelector('.hero-facts');
+          if (facts && Array.isArray(data.hero.facts)) {
+            facts.innerHTML = data.hero.facts.map(function (f) {
+              return '<li><strong>' + esc(fmt(f.value)) + '</strong><span>' + esc(fmt(f.label)) + '</span></li>';
+            }).join('');
+          }
+        }
+
+        /* --- Каталог и прайс --- */
+        if (data.catalog) {
+          const c = data.catalog;
+          setSectionHead(document.getElementById('catalog'), c.eyebrow, c.title_lead, c.title_accent, c.intro);
+
+          const finishGrid = document.querySelector('.finish-grid');
+          if (finishGrid && Array.isArray(c.finish_cards)) {
+            finishGrid.innerHTML = c.finish_cards.map(function (card, i) {
+              const custom = !card.price_note;
+              const priceHtml = custom
+                ? '<span>' + esc(fmt(card.price || '')) + '</span>'
+                : '<strong>' + esc(fmt(card.price || '')) + '</strong>' + (card.price_note ? '<span>' + esc(fmt(card.price_note)) + '</span>' : '');
+              return '<article class="finish-card">' +
+                '<div class="finish-top"><span class="finish-icon" aria-hidden="true">' + (FINISH_ICONS[i] || FINISH_ICONS[0]) + '</span>' +
+                '<span class="finish-tag">' + esc(fmt(card.tag || '')) + '</span></div>' +
+                '<h3>' + esc(fmt(card.title || '')) + '</h3>' +
+                '<p>' + esc(fmt(card.text || '')) + '</p>' +
+                '<div class="finish-price' + (custom ? ' finish-price--custom' : '') + '">' + priceHtml + '</div>' +
+                '</article>';
+            }).join('');
+          }
+
+          const priceTitle = document.getElementById('price-title');
+          if (priceTitle && c.price_title) priceTitle.textContent = fmt(c.price_title);
+          const priceNote = document.querySelector('.price-board-note');
+          if (priceNote && c.price_note) priceNote.textContent = fmt(c.price_note);
+
+          const tbody = document.querySelector('.price-table tbody');
+          if (tbody && Array.isArray(c.price_rows)) {
+            tbody.innerHTML = c.price_rows.map(function (row) {
+              return '<tr>' +
+                '<th scope="row"><span class="qty-num">' + esc(fmt(row.qty)) + '</span> ' + esc(fmt(row.word)) + '</th>' +
+                '<td data-label="Без блёсток">' + esc(fmt(row.plain)) + '</td>' +
+                '<td data-label="С блёстками">' + esc(fmt(row.glitter)) + '</td>' +
+                '<td class="price-order"><a class="btn order-row-btn" href="#" data-order="' + esc(fmt(row.order_name || '')) + '">Заказать</a></td>' +
+                '</tr>';
+            }).join('');
+          }
+
+          const foot = document.querySelector('.price-footnote');
+          if (foot && c.price_footnote) foot.textContent = fmt(c.price_footnote);
+        }
+
+        /* --- Галерея --- */
+        if (data.gallery) {
+          const g = data.gallery;
+          setSectionHead(document.getElementById('works'), g.eyebrow, g.title_lead, g.title_accent, g.intro);
+
+          const grid = document.querySelector('.gallery-grid');
+          if (grid && Array.isArray(g.items)) {
+            grid.innerHTML = g.items.map(function (item) {
+              const caption = esc(fmt(item.caption || ''));
+              const alt = esc(fmt(item.alt || ''));
+              return '<button class="gallery-item" type="button" data-caption="' + caption + '" aria-label="Открыть фото: ' + caption + '">' +
+                '<img src="' + esc(asset(item.image)) + '" alt="' + alt + '" loading="lazy">' +
+                '<span class="gallery-caption" aria-hidden="true">' + caption + '</span>' +
+                '<span class="gallery-zoom" aria-hidden="true">' + ICON_ZOOM + '</span>' +
+                '</button>';
+            }).join('');
+          }
+
+          const ctaText = document.querySelector('.gallery-cta p');
+          if (ctaText && g.cta_text) ctaText.textContent = fmt(g.cta_text);
+        }
+
+        /* --- О мастере --- */
+        if (data.about) {
+          const a = data.about;
+          if (a.image) setPhoto('.about-photo img', a.image, a.image_alt);
+          const note = document.querySelector('.about-note span');
+          if (note && a.note) note.textContent = fmt(a.note);
+
+          const copy = document.querySelector('.about-copy');
+          if (copy && Array.isArray(a.paragraphs)) {
+            copy.querySelectorAll('.about-text').forEach(function (p) { p.remove(); });
+            const tagsList = copy.querySelector('.about-tags');
+            const signature = copy.querySelector('.signature');
+            a.paragraphs.forEach(function (text) {
+              const p = document.createElement('p');
+              p.className = 'about-text';
+              p.textContent = fmt(text);
+              copy.insertBefore(p, tagsList || signature || null);
+            });
+          }
+
+          const tags = document.querySelector('.about-tags');
+          if (tags && Array.isArray(a.tags)) {
+            tags.innerHTML = a.tags.map(function (t) { return '<li>' + esc(fmt(t)) + '</li>'; }).join('');
+          }
+        }
+
+        /* --- Как заказать --- */
+        if (data.how) {
+          const h = data.how;
+          setSectionHead(document.getElementById('how'), h.eyebrow, h.title_lead, h.title_accent, h.intro);
+
+          const steps = document.querySelector('.steps');
+          if (steps && Array.isArray(h.steps)) {
+            steps.innerHTML = h.steps.map(function (step, i) {
+              const num = (i + 1 < 10 ? '0' : '') + (i + 1);
+              return '<li class="step"><span class="step-num">' + num + '</span>' +
+                '<h3>' + esc(fmt(step.title || '')) + '</h3>' +
+                '<p>' + esc(fmt(step.text || '')) + '</p></li>';
+            }).join('');
+          }
+
+          const note = document.querySelector('.how-note span');
+          if (note && h.note) note.textContent = fmt(h.note);
+        }
+
+        /* --- Отзывы --- */
+        if (data.reviews) {
+          const r = data.reviews;
+          const sec = document.getElementById('reviews');
+          if (sec && r.intro) {
+            const p = sec.querySelector('.section-head p:not(.eyebrow)');
+            if (p) p.textContent = fmt(r.intro);
+          }
+
+          const grid = document.querySelector('.reviews-grid');
+          if (grid && Array.isArray(r.items)) {
+            grid.innerHTML = r.items.map(function (item) {
+              return '<article class="review-card">' +
+                '<div class="review-stars" aria-label="Оценка 5 из 5">' + STAR + STAR + STAR + STAR + STAR + '</div>' +
+                '<blockquote>«' + esc(fmt(item.quote || '')) + '»' +
+                (item.note ? '<br><span class="review-note">' + esc(fmt(item.note)) + '</span>' : '') +
+                '</blockquote>' +
+                '<footer class="review-author">' +
+                '<span class="avatar" aria-hidden="true">' + esc(fmt(item.avatar || '•')) + '</span>' +
+                '<div><strong>' + esc(fmt(item.author || '')) + '</strong><span>' + esc(fmt(item.meta || '')) + '</span></div>' +
+                '</footer></article>';
+            }).join('');
+          }
+        }
+
+        /* --- Условия заказа --- */
+        if (data.conditions) {
+          const c = data.conditions;
+          setSectionHead(document.getElementById('delivery'), c.eyebrow, c.title_lead, c.title_accent, c.intro);
+
+          const grid = document.querySelector('.delivery-grid');
+          if (grid && Array.isArray(c.cards)) {
+            grid.innerHTML = c.cards.map(function (card, i) {
+              return '<article class="delivery-card">' +
+                '<div class="delivery-icon">' + (CONDITION_ICONS[i] || CONDITION_ICONS[0]) + '</div>' +
+                '<h3>' + esc(fmt(card.title || '')) + '</h3>' +
+                '<p>' + esc(fmt(card.text || '')) + '</p>' +
+                '</article>';
+            }).join('');
+          }
+        }
+
+        /* --- Контакты --- */
+        if (data.contacts && data.contacts.lead) {
+          const lead = document.querySelector('.contacts-lead');
+          if (lead) lead.textContent = fmt(data.contacts.lead);
+        }
+      }
+
+      function applySettingsAndLinks() {
+        document.querySelectorAll('[data-setting]').forEach(function (el) {
+          const key = el.dataset.setting;
+          if (Object.prototype.hasOwnProperty.call(SETTINGS, key)) {
+            el.textContent = SETTINGS[key];
+          }
+        });
+
+        const waDefault = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(DEFAULT_WA_MESSAGE);
+        const tgUrl = 'https://t.me/' + SETTINGS.telegram;
+
+        document.querySelectorAll('[data-link]').forEach(function (a) {
+          const type = a.dataset.link;
+          if (type === 'phone') {
+            a.href = 'tel:' + SETTINGS.phoneRaw;
+          } else if (type === 'whatsapp') {
+            a.href = waDefault;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          } else if (type === 'telegram') {
+            a.href = tgUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          } else if (type === 'vk') {
+            if (!SETTINGS.vk) {
+              (a.closest('li') || a).hidden = true;
+              return;
+            }
+            a.href = SETTINGS.vk;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            (a.closest('li') || a).hidden = false;
+          }
+        });
+
+        document.querySelectorAll('[data-order]').forEach(function (a) {
+          const name = a.dataset.order;
+          const message = 'Здравствуйте! Хочу заказать: «' + name + '». Подскажите, пожалуйста, наличие и помогите выбрать цвет и оформление.';
+          a.href = 'https://wa.me/' + SETTINGS.whatsapp + '?text=' + encodeURIComponent(message);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
         });
       }
 
-      /* --- Мобильное меню --- */
-      const menuToggle = document.querySelector('.menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
+      function initScrollUI() {
+        const header = document.getElementById('site-header');
+        const toTop = document.querySelector('.to-top');
 
-      function setMenu(open) {
-        if (!menuToggle || !mobileMenu) return;
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-        mobileMenu.hidden = !open;
-        header.classList.toggle('menu-open', open);
+        function onScroll() {
+          const y = window.scrollY || window.pageYOffset;
+          header.classList.toggle('is-scrolled', y > 8);
+          if (toTop) toTop.classList.toggle('is-visible', y > 600);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (toTop) {
+          toTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+        }
       }
 
-      if (menuToggle && mobileMenu) {
+      function initMobileMenu() {
+        const header = document.getElementById('site-header');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (!menuToggle || !mobileMenu) return;
+
+        function setMenu(open) {
+          menuToggle.setAttribute('aria-expanded', String(open));
+          menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+          mobileMenu.hidden = !open;
+          header.classList.toggle('menu-open', open);
+        }
+
         menuToggle.addEventListener('click', function () {
           const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
           setMenu(!isOpen);
@@ -1787,12 +2043,9 @@
         });
 
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-            if (isOpen) {
-              setMenu(false);
-              menuToggle.focus();
-            }
+          if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            menuToggle.focus();
           }
         });
 
@@ -1802,56 +2055,59 @@
         else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
       }
 
-      /* --- Галерея и лайтбокс --- */
-      const galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = lightbox ? lightbox.querySelector('.lightbox-img') : null;
-      const lightboxCaption = lightbox ? lightbox.querySelector('.lightbox-caption') : null;
-      const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
-      let lastGalleryItem = null;
+      function initGallery() {
+        const galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox ? lightbox.querySelector('.lightbox-img') : null;
+        const lightboxCaption = lightbox ? lightbox.querySelector('.lightbox-caption') : null;
+        const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
+        let lastGalleryItem = null;
 
-      function openLightbox(item) {
-        const img = item.querySelector('img');
-        if (!lightbox || !lightboxImg || !img) return;
-        lastGalleryItem = item;
-        lightboxImg.src = img.getAttribute('src');
-        lightboxImg.alt = img.getAttribute('alt') || '';
-        if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || img.getAttribute('alt') || '';
-        lightbox.hidden = false;
-        document.body.classList.add('lightbox-open');
-        if (lightboxClose) lightboxClose.focus();
-      }
-
-      function closeLightbox() {
-        if (!lightbox || lightbox.hidden) return;
-        lightbox.hidden = true;
-        document.body.classList.remove('lightbox-open');
-        if (lightboxImg) {
-          lightboxImg.removeAttribute('src');
-          lightboxImg.alt = '';
+        function openLightbox(item) {
+          const img = item.querySelector('img');
+          if (!lightbox || !lightboxImg || !img) return;
+          lastGalleryItem = item;
+          lightboxImg.src = img.getAttribute('src');
+          lightboxImg.alt = img.getAttribute('alt') || '';
+          if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || img.getAttribute('alt') || '';
+          lightbox.hidden = false;
+          document.body.classList.add('lightbox-open');
+          if (lightboxClose) lightboxClose.focus();
         }
-        if (lastGalleryItem) lastGalleryItem.focus();
+
+        function closeLightbox() {
+          if (!lightbox || lightbox.hidden) return;
+          lightbox.hidden = true;
+          document.body.classList.remove('lightbox-open');
+          if (lightboxImg) {
+            lightboxImg.removeAttribute('src');
+            lightboxImg.alt = '';
+          }
+          if (lastGalleryItem) lastGalleryItem.focus();
+        }
+
+        galleryItems.forEach(function (item) {
+          item.addEventListener('click', function () { openLightbox(item); });
+        });
+
+        if (lightbox) {
+          lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+          });
+          if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+          });
+        }
       }
 
-      galleryItems.forEach(function (item) {
-        item.addEventListener('click', function () { openLightbox(item); });
-      });
+      function initReveal() {
+        const revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
 
-      if (lightbox) {
-        lightbox.addEventListener('click', function (e) {
-          if (e.target === lightbox) closeLightbox();
-        });
-        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
-        });
-      }
-
-      /* --- Появление блоков при скролле --- */
-      const revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-      } else {
         const revealObserver = new IntersectionObserver(function (entries, observer) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -1864,11 +2120,11 @@
         revealEls.forEach(function (el) { revealObserver.observe(el); });
       }
 
-      /* --- Активный пункт меню при прокрутке --- */
-      const navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-      const observedSections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+      function initNavObserver() {
+        const navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+        const observedSections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+        if (!navLinks.length || !('IntersectionObserver' in window)) return;
 
-      if ('IntersectionObserver' in window && navLinks.length) {
         const sectionObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
@@ -1880,6 +2136,23 @@
         }, { rootMargin: '-42% 0px -50% 0px', threshold: 0 });
 
         observedSections.forEach(function (section) { sectionObserver.observe(section); });
+      }
+
+      async function boot() {
+        const data = await loadContent();
+        if (data) applyContent(data);
+        applySettingsAndLinks();
+        initScrollUI();
+        initMobileMenu();
+        initGallery();
+        initReveal();
+        initNavObserver();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
       }
     })();
   </script>
